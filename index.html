@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IFET College of Engineering — QUANTUM SHIELD – 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="bg-photo" aria-hidden="true"></div>
+<div id="bg-symbols" aria-hidden="true"></div>
+<div class="toast" id="toast"></div>
+
+<!-- ============ LANDING SCREEN ============ -->
+<section id="screen-landing" class="screen active">
+  <div class="landing-hero">
+    <span class="eyebrow">&gt; INITIATE_CHALLENGE.PY</span>
+    <div class="college-name">IFET College of Engineering</div>
+    <h1 class="challenge-title">QUANTUM SHIELD – 2026</h1>
+    <div class="tagline">Observe <span class="sep">·</span> Think <span class="sep">·</span> Trace <span class="sep">·</span> Debug</div>
+
+    <div class="hero-terminal">
+      <div class="term-head">
+        <span class="term-dot" style="background:#ff5f57"></span>
+        <span class="term-dot" style="background:#febc2e"></span>
+        <span class="term-dot" style="background:#28c840"></span>
+        <span class="term-title">debugger — session/2026</span>
+      </div>
+      <div class="term-body">
+        <div>$ load_challenge --track python --difficulty escalating</div>
+        <div>Five rounds detected. Bugs are hidden, not announced.</div>
+        <div class="cursor-line">$ status: <span class="blink">▍</span>awaiting START_CHALLENGE</div>
+      </div>
+    </div>
+
+    <div class="challenge-card">
+      <h2>THE CHALLENGE</h2>
+      <p>This is not a normal coding quiz. You will observe code, identify unusual behavior, trace execution, investigate bugs, test your assumptions, and fix problems — across five escalating rounds built on realistic scenarios: sensor readings, student marks, attendance, manufacturing records, electricity usage, and data processing.</p>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-chip"><div class="n">60:00</div><div class="l">Minutes</div></div>
+      <div class="spec-chip"><div class="n">5</div><div class="l">Rounds</div></div>
+      <div class="spec-chip"><div class="n">100</div><div class="l">Points</div></div>
+      <div class="spec-chip"><div class="n">Python</div><div class="l">Language</div></div>
+      <div class="spec-chip"><div class="n">0</div><div class="l">Logins</div></div>
+    </div>
+
+    <div class="register-card" id="register-card">
+      <div class="register-eyebrow">🧑‍💻 STUDENT REGISTRATION · QUANTUM SHIELD – 2026</div>
+      <p class="register-sub">Enter your details to begin the debugging challenge.</p>
+
+      <label class="field-label" for="reg-name">Student Name</label>
+      <input class="text-input" id="reg-name" type="text" placeholder="e.g. Arun Kumar" autocomplete="off">
+
+      <label class="field-label" for="reg-regno">Register Number</label>
+      <input class="text-input" id="reg-regno" type="text" placeholder="e.g. 22EC001" autocomplete="off">
+
+      <label class="field-label" for="reg-dept">Department</label>
+      <select class="sel-input" id="reg-dept">
+        <option value="">— Select Department —</option>
+        <option value="CSE">CSE</option>
+        <option value="ECE">ECE</option>
+        <option value="IT">IT</option>
+        <option value="EEE">EEE</option>
+        <option value="MECH">MECH</option>
+        <option value="CSE (Cyber Security)">CSE (Cyber Security)</option>
+        <option value="AIML">AIML</option>
+        <option value="AIDS">AIDS</option>
+      </select>
+
+      <label class="confirm-check" for="reg-confirm">
+        <input type="checkbox" id="reg-confirm">
+        <span>I confirm that I will complete this challenge individually.</span>
+      </label>
+
+      <div class="form-error" id="reg-error"></div>
+
+      <div class="start-wrap" style="margin-top:22px;">
+        <button class="btn btn-primary" id="btn-start-challenge">▶ START DEBUGGING CHALLENGE</button>
+        <div class="hint-line">The 60-minute timer begins the instant you start. No pausing. No login required.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALREADY COMPLETED (returning after submission) ============ -->
+<section id="screen-already-done" class="screen">
+  <div class="landing-hero">
+    <span class="eyebrow">SESSION RECORD FOUND</span>
+    <div class="college-name">IFET College of Engineering</div>
+    <h1 class="challenge-title" style="font-size:clamp(26px,4.5vw,44px);">QUANTUM SHIELD – 2026</h1>
+    <div class="challenge-card" style="max-width:560px;">
+      <h2>YOU HAVE ALREADY COMPLETED THIS CHALLENGE.</h2>
+      <p id="already-done-sub">This browser has a finalized submission on record. Your answers are locked and cannot be edited further.</p>
+    </div>
+    <div class="start-wrap">
+      <button class="btn btn-primary" id="btn-view-my-result">VIEW MY RESULT</button>
+      <button class="btn btn-ghost" id="btn-download-from-done" style="margin-top:12px;">⬇ DOWNLOAD MY RESULT</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPBAR (challenge in progress) ============ -->
+<div class="topbar hidden" id="topbar">
+  <div class="brand">
+    <span class="b1">IFET · QUANTUM SHIELD – 2026</span>
+    <span class="b2" id="topbar-round-name">ROUND 1 — BUG HUNT</span>
+    <span class="live-strip" style="margin:4px 0 0;"><span class="live-dot"></span>DEBUGGING SESSION ACTIVE</span>
+  </div>
+  <div class="round-tracker">
+    <div class="rt-label"><span id="round-of-label">ROUND 1 OF 5</span><span class="pct" id="round-pct-label">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="mission-path" id="mission-path"></div>
+  </div>
+  <div class="timer-box" id="timer-box">
+    <div class="tl">TIME LEFT</div>
+    <div class="tv" id="timer-display">60:00</div>
+  </div>
+</div>
+
+<!-- ============ ROUND INSTRUCTIONS (generic, content injected by JS) ============ -->
+<section id="screen-instructions" class="screen">
+  <div class="intro-wrap" id="instructions-body"></div>
+</section>
+
+<!-- ============ ROUND TRANSITION (generic, content injected by JS) ============ -->
+<section id="screen-transition" class="screen">
+  <div class="transition-wrap" id="transition-body"></div>
+</section>
+
+<!-- ============ ROUND 1 — BUG HUNT ============ -->
+<section id="screen-round1" class="screen">
+  <div class="wrap round-shell">
+    <div class="round-header">
+      <div class="round-eyebrow">ROUND 1 OF 5</div>
+      <div class="round-title">ROUND 1 — BUG HUNT</div>
+      <div class="round-sub">Five short scenarios. Observe the code, trace what actually happens, and choose the answer that matches reality — not what you'd expect.</div>
+    </div>
+    <div class="panel" id="r1-panel"></div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" id="r1-prev">← PREVIOUS</button>
+      <div class="right-grp">
+        <button class="btn btn-ghost" id="r1-flag">🚩 FLAG FOR REVIEW</button>
+        <button class="btn btn-primary" id="r1-next">NEXT →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROUND 2 — MATCH THE BUG ============ -->
+<section id="screen-round2" class="screen">
+  <div class="wrap round-shell">
+    <div class="round-header">
+      <div class="round-eyebrow">ROUND 2 OF 5</div>
+      <div class="round-title">ROUND 2 — MATCH THE BUG</div>
+      <div class="round-sub">Click an observed behavior on the left, then click the root cause on the right that explains it. Correct pairs lock in and reveal the fix.</div>
+    </div>
+    <div class="panel">
+      <div class="match-grid">
+        <div>
+          <div class="match-col-label">OBSERVED BEHAVIOR</div>
+          <div id="match-left"></div>
+        </div>
+        <div>
+          <div class="match-col-label">ROOT CAUSE</div>
+          <div id="match-right"></div>
+        </div>
+      </div>
+      <div class="match-progress" id="match-progress">0 of 5 matched · 0 incorrect attempts</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROUND 3 — FIX THE CODE ============ -->
+<section id="screen-round3" class="screen">
+  <div class="wrap round-shell">
+    <div class="round-header">
+      <div class="round-eyebrow">ROUND 3 OF 5</div>
+      <div class="round-title">ROUND 3 — CODE REPAIR</div>
+      <div class="round-sub">The code below contains issues. We won't tell you how many. Edit it directly, then run the system test.</div>
+    </div>
+    <div class="panel" id="r3-panel"></div>
+    <div class="nav-row">
+      <span class="q-count" id="r3-counter">CHALLENGE 1 OF 3</span>
+      <div class="right-grp">
+        <button class="btn btn-ghost" id="r3-reset">↺ RESET</button>
+        <button class="btn btn-primary" id="r3-check">▶ CHECK CODE</button>
+        <button class="btn btn-ghost hidden" id="r3-next">NEXT CHALLENGE →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROUND 4 — DEBUGGING SIMULATOR ============ -->
+<section id="screen-round4" class="screen">
+  <div class="wrap-wide round-shell">
+    <div class="round-header">
+      <div class="round-eyebrow">ROUND 4 OF 5</div>
+      <div class="round-title">ROUND 4 — DEBUGGING SIMULATOR</div>
+      <div class="round-sub">Step through execution one line at a time. Watch how the variables change, then diagnose what goes wrong.</div>
+    </div>
+    <div class="panel" id="r4-sim-panel"></div>
+    <div class="panel hidden" id="r4-steps-panel"></div>
+  </div>
+</section>
+
+<!-- ============ ROUND 5 — FINAL DEBUGGING CHALLENGE ============ -->
+<section id="screen-round5" class="screen">
+  <div class="wrap-wide round-shell">
+    <div class="round-header">
+      <div class="round-eyebrow">ROUND 5 OF 5 · FINAL ROUND</div>
+      <div class="round-title">THE BLACK BOX</div>
+      <div class="round-sub">DATA PROCESSING SYSTEM — Expected: every valid record processed exactly once, correct totals, no crashes on empty or single-item input. Actual: records go missing, values duplicate, and it crashes on certain inputs. Click a line number to mark it as a breakpoint.</div>
+    </div>
+    <div class="unstable-banner">⚠ SYSTEM UNSTABLE — MULTIPLE ANOMALIES DETECTED ⚠</div>
+    <div class="r5-grid">
+      <div>
+        <div class="panel panel-tight glow-critical">
+          <div class="scenario-tag">system/process_records.py</div>
+          <div class="code-block" id="r5-code"></div>
+        </div>
+        <div class="panel">
+          <h2 style="font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:14px;">EVIDENCE BOARD</h2>
+          <div id="r5-evidence"></div>
+        </div>
+        <div class="panel">
+          <h2 style="font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:6px;">FINAL FIX</h2>
+          <p style="color:var(--text-muted);font-size:13.5px;margin-bottom:12px;">Write the corrected version of the important section(s).</p>
+          <div class="editor-wrap">
+            <div class="editor-head"><span>corrected_process_records.py</span></div>
+            <textarea class="code-editor" id="r5-final-fix" spellcheck="false" style="min-height:220px;"></textarea>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <h2 style="font-size:12px;letter-spacing:.14em;color:var(--critical);margin-bottom:14px;">BUG INVESTIGATION BOARD</h2>
+          <div id="r5-bugs"></div>
+          <button class="btn btn-ghost btn-sm" id="r5-add-bug" style="width:100%;margin-top:8px;">+ ADD ANOTHER BUG</button>
+        </div>
+      </div>
+    </div>
+    <div class="nav-row"><span></span>
+      <button class="btn btn-primary" id="r5-finish">COMPLETE ROUND 5 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEW SCREEN ============ -->
+<section id="screen-review" class="screen">
+  <div class="wrap round-shell">
+    <div class="round-header">
+      <div class="round-eyebrow">FINAL STEP</div>
+      <div class="round-title">REVIEW YOUR DEBUGGING</div>
+      <div class="round-sub">Check your progress before locking in your submission. Once submitted, answers cannot be changed.</div>
+    </div>
+    <div class="panel" id="review-rounds"></div>
+    <div class="panel">
+      <div class="stat-strip">
+        <div class="stat-box"><div class="sv" id="review-flagged">0</div><div class="sl">Flagged Challenges</div></div>
+        <div class="stat-box"><div class="sv" id="review-unanswered">0</div><div class="sl">Unanswered Challenges</div></div>
+        <div class="stat-box"><div class="sv" id="review-time">60:00</div><div class="sl">Time Remaining</div></div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" id="btn-back-review">← BACK TO REVIEW</button>
+      <button class="btn btn-danger" id="btn-final-submit">FINAL SUBMIT</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULT SCREEN ============ -->
+<section id="screen-result" class="screen">
+  <div class="wrap result-hero" id="result-printable">
+    <span class="eyebrow">SESSION TERMINATED · SUCCESS</span>
+    <h1 class="challenge-title" style="font-size:clamp(26px,4vw,40px);">DEBUGGING CHALLENGE COMPLETE</h1>
+
+    <div class="panel" style="text-align:left;max-width:640px;margin-left:auto;margin-right:auto;">
+      <div class="student-result-grid">
+        <div class="sr-item"><div class="sr-l">STUDENT NAME</div><div class="sr-v" id="result-student-name">—</div></div>
+        <div class="sr-item"><div class="sr-l">REGISTER NUMBER</div><div class="sr-v" id="result-student-regno">—</div></div>
+        <div class="sr-item"><div class="sr-l">DEPARTMENT</div><div class="sr-v" id="result-student-dept">—</div></div>
+      </div>
+      <div class="student-result-grid" style="margin-top:12px;">
+        <div class="sr-item"><div class="sr-l">CHALLENGE STARTED</div><div class="sr-v" id="result-start-time" style="font-size:13px;">—</div></div>
+        <div class="sr-item"><div class="sr-l">CHALLENGE SUBMITTED</div><div class="sr-v" id="result-submit-time" style="font-size:13px;">—</div></div>
+        <div class="sr-item"><div class="sr-l">TIME TAKEN</div><div class="sr-v" id="result-time-taken" style="font-size:13px;">—</div></div>
+      </div>
+    </div>
+
+    <div class="score-ring" id="score-ring" style="--pct:0;">
+      <div class="sr-inner">
+        <div class="sr-num" id="final-score-num">0</div>
+        <div class="sr-den">/ 100</div>
+      </div>
+    </div>
+    <div id="tier-badge-wrap"></div>
+    <div style="font-family:var(--mono);font-size:13px;color:var(--text-dim);margin-top:6px;">Percentage: <span id="result-percentage" style="color:var(--accent);font-weight:700;">0%</span></div>
+
+    <div class="stat-strip">
+      <div class="stat-box"><div class="sv" id="result-time-used">00:00</div><div class="sl">Time Used</div></div>
+      <div class="stat-box"><div class="sv" id="result-incorrect">0</div><div class="sl">Incorrect Attempts</div></div>
+      <div class="stat-box"><div class="sv" id="result-flagged">0</div><div class="sl">Flagged Challenges</div></div>
+    </div>
+
+    <div class="panel" style="text-align:left;">
+      <h2 style="font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:16px;">ROUND-WISE PERFORMANCE</h2>
+      <div class="round-score-grid" id="round-score-grid"></div>
+    </div>
+
+    <div class="panel" style="text-align:left;">
+      <h2 style="font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:18px;">YOUR DEBUGGING PROFILE</h2>
+      <div id="profile-bars"></div>
+      <div class="insight-box">
+        <h4>YOUR STRONGEST AREA</h4>
+        <p id="strongest-area-text">—</p>
+      </div>
+      <div class="insight-box" style="border-left-color:var(--warning);margin-top:12px;">
+        <h4 style="color:var(--warning);">AREA TO IMPROVE</h4>
+        <p id="weakest-area-text">—</p>
+      </div>
+      <div class="insight-box" id="habit-insight-box" style="border-left-color:var(--purple);margin-top:12px;display:none;">
+        <h4 style="color:var(--purple);">DEBUGGING HABIT TIP</h4>
+        <p id="habit-insight-text">—</p>
+      </div>
+      <p style="font-size:11.5px;color:var(--text-dim);margin-top:16px;">These are competition performance indicators based on challenge categories, not scientifically validated assessments.</p>
+    </div>
+
+    <div class="panel" style="text-align:left;">
+      <h2 style="font-size:12px;letter-spacing:.14em;color:var(--success);margin-bottom:14px;">YOUR DEBUGGING INSIGHT</h2>
+      <ul class="insight-list-plain" id="result-insight-list"></ul>
+    </div>
+
+    <div class="panel submission-code-panel">
+      <div class="sl" style="font-size:11px;letter-spacing:.1em;color:var(--text-dim);">SUBMISSION CODE</div>
+      <div id="result-submission-code" style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--accent);letter-spacing:.06em;margin-top:6px;">—</div>
+      <p style="font-size:12px;color:var(--text-dim);margin-top:8px;">Show this code — or your downloaded result file — to a judge as your local proof of completion. This record is not an officially verified score; final judging remains with the event organizers.</p>
+    </div>
+
+    <div class="result-actions no-print">
+      <button class="btn btn-primary" id="btn-download-result">⬇ DOWNLOAD MY RESULT</button>
+      <button class="btn btn-ghost" id="btn-print-result">🖨 PRINT RESULT</button>
+    </div>
+
+    <div class="footer-note">IFET COLLEGE OF ENGINEERING · QUANTUM SHIELD – 2026 · Observe. Think. Trace. Debug.</div>
+  </div>
+</section>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-overlay" id="modal-insight">
+  <div class="modal-box">
+    <h3>DEBUGGER'S INSIGHT</h3>
+    <h2>Watch the boundaries</h2>
+    <p>An off-by-one error happens when a program runs one step too many, or one step too few — usually at the very start or end of a loop.</p>
+    <div class="eo-block" style="margin-top:16px;">
+      <div class="eo-card exp"><div class="eo-l">EXPECTED</div><div class="eo-v">7 records</div></div>
+      <div class="eo-card act"><div class="eo-l">ACTUAL</div><div class="eo-v">6 records</div></div>
+    </div>
+    <p>Always inspect the start and end boundaries of a loop before trusting anything else in the code.</p>
+    <div class="modal-actions"><button class="btn btn-primary" id="btn-continue-r3">CONTINUE TO ROUND 3</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-submit-confirm">
+  <div class="modal-box">
+    <h3>FINAL SUBMISSION</h3>
+    <h2>Once you submit, your answers will be finalized and cannot be edited.</h2>
+    <div class="eo-block" style="grid-template-columns:1fr;gap:8px;margin-top:14px;" id="submit-student-summary"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="btn-cancel-submit">GO BACK</button>
+      <button class="btn btn-danger" id="btn-yes-submit">SUBMIT FINAL ANSWERS</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
